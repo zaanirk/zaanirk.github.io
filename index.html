@@ -368,7 +368,7 @@ document.querySelectorAll('.hotspot').forEach(h=>{
  h.addEventListener('click',()=>{if(h.dataset.pet)return;body.innerHTML=CONTENT[h.dataset.open];modal.classList.add('open');
   if(h.dataset.open==='record')updNP()});
  h.addEventListener('mousemove',e=>{
-  const names={computer:'💻 projects',bookshelf:'📚 coursework',resume:'🗄 résumé',bed:'🐕 moose',about:'🌙 whoami',lamp:'💡 contact',poster:'📌 hire me',record:'🎵 now playing',tv:'📺 weather',calendar:'📅 the big day'};
+  const names={computer:'💻 projects',bookshelf:'📚 coursework',resume:'🗄 résumé',bed:'🐕 moose',about:'🌙 whoami',lamp:'💡 contact',poster:'📌 hire me',record:'🎵 now playing',tv:'📺 weather',calendar:'📅 '+new Date().toLocaleDateString('en-US',{month:'short',day:'numeric'})};
   bubble.textContent=h.dataset.pet?'🐕 pet moose!':(names[h.dataset.open]||'click me');
   bubble.style.display='block';bubble.style.left=e.clientX+'px';bubble.style.top=e.clientY+'px'});
  h.addEventListener('mouseleave',()=>bubble.style.display='none');
