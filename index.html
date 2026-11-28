@@ -135,7 +135,7 @@ svg{width:100%;height:auto;display:block}
   <circle cx="45" cy="84" r="5" fill="#ffe066" stroke="#2b2b2b" stroke-width="2"/>
   <circle cx="255" cy="84" r="5" fill="#ffe066" stroke="#2b2b2b" stroke-width="2"/>
 </g>
-<text class="label" x="150" y="300" text-anchor="middle">✧ window: whoami ✧</text>
+<text class="label" x="150" y="300" text-anchor="middle">✧ window: about me ✧</text>
 
 <!-- ============ CALENDAR ============ -->
 <g class="hotspot" data-open="calendar">
@@ -368,7 +368,7 @@ document.querySelectorAll('.hotspot').forEach(h=>{
  h.addEventListener('click',()=>{if(h.dataset.pet)return;body.innerHTML=CONTENT[h.dataset.open];modal.classList.add('open');
   if(h.dataset.open==='record')updNP()});
  h.addEventListener('mousemove',e=>{
-  const names={computer:'💻 projects',bookshelf:'📚 coursework',resume:'🗄 résumé',bed:'🐕 moose',about:'🌙 whoami',lamp:'💡 contact',poster:'📌 hire me',record:'🎵 now playing',tv:'📺 weather',calendar:'📅 '+new Date().toLocaleDateString('en-US',{month:'short',day:'numeric'})};
+  const names={computer:'💻 projects',bookshelf:'📚 coursework',resume:'🗄 résumé',bed:'🐕 moose',about:'🌙 about me',lamp:'💡 contact',poster:'📌 hire me',record:'🎵 now playing',tv:'📺 weather',calendar:'📅 '+new Date().toLocaleDateString('en-US',{month:'short',day:'numeric'})};
   bubble.textContent=h.dataset.pet?'🐕 pet moose!':(names[h.dataset.open]||'click me');
   bubble.style.display='block';bubble.style.left=e.clientX+'px';bubble.style.top=e.clientY+'px'});
  h.addEventListener('mouseleave',()=>bubble.style.display='none');
