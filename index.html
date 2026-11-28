@@ -352,18 +352,20 @@ document.querySelector('[data-pet]').addEventListener('click',()=>{
 });
 document.querySelectorAll('.hotspot').forEach(h=>{
  h.addEventListener('click',()=>{if(h.dataset.pet)return;body.innerHTML=CONTENT[h.dataset.open];modal.classList.add('open');
-  if(h.dataset.open==='record')fetch('https://zaanir-spotify.zaanirkhanmd.workers.dev').then(r=>r.json()).then(d=>{
-   const el=document.getElementById('np');
-   if(!d.connected){el.innerHTML='<p>currently in the cassette deck, side a: <b>shed — title fight</b> — spotify hookup in progress, check back soon.</p>'}
-   else if(!d.track){}
-   else{el.innerHTML=`<p>${d.playing?'right now, live from my spotify':'last spun on my spotify'}:</p><p style="display:flex;gap:10px;align-items:center">${d.art?`<img src="${d.art}" style="width:64px;height:64px;border-radius:8px;border:2px solid #2b2b2b">`:''}<span><b>${d.track}</b><br>${d.artist}<br><i>${d.album}</i></span></p><p>🎵 <a href="${d.url}" target="_blank">open in spotify →</a></p>`}
-  }).catch(()=>{})});
+  if(h.dataset.open==='record')updNP()});
  h.addEventListener('mousemove',e=>{
   const names={computer:'💻 projects',bookshelf:'📚 coursework',resume:'🗄 résumé',bed:'🐕 moose',about:'🌙 whoami',lamp:'💡 contact',poster:'📌 hire me',record:'🎵 now playing',tv:'📺 weather',calendar:'📅 the big day'};
   bubble.textContent=h.dataset.pet?'🐕 pet moose!':(names[h.dataset.open]||'click me');
   bubble.style.display='block';bubble.style.left=e.clientX+'px';bubble.style.top=e.clientY+'px'});
  h.addEventListener('mouseleave',()=>bubble.style.display='none');
 });
+function updNP(){fetch('https://zaanir-spotify.zaanirkhanmd.workers.dev').then(r=>r.json()).then(d=>{
+   const el=document.getElementById('np');if(!el)return;
+   if(!d.connected){el.innerHTML='<p>currently in the cassette deck, side a: <b>shed — title fight</b>, on loop, at a volume the neighbors definitely feel.</p>'}
+   else if(!d.track){}
+   else{el.innerHTML=`<p>${d.playing?'right now, live from my spotify':'last spun on my spotify'}:</p><p style="display:flex;gap:10px;align-items:center">${d.art?`<img src="${d.art}" style="width:64px;height:64px;border-radius:8px;border:2px solid #2b2b2b">`:''}<span><b>${d.track}</b><br>${d.artist}<br><i>${d.album}</i></span></p><p>🎵 <a href="${d.url}" target="_blank">open in spotify →</a></p>`}
+  }).catch(()=>{})}
+setInterval(()=>{if(document.getElementById('np'))updNP()},15000);
 // live mission hill weather (open-meteo, no key needed)
 (async()=>{
  try{
