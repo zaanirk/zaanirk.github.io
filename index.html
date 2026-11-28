@@ -359,7 +359,7 @@ document.querySelectorAll('.hotspot').forEach(h=>{
   bubble.style.display='block';bubble.style.left=e.clientX+'px';bubble.style.top=e.clientY+'px'});
  h.addEventListener('mouseleave',()=>bubble.style.display='none');
 });
-function updNP(){fetch('https://zaanir-spotify.zaanirkhanmd.workers.dev').then(r=>r.json()).then(d=>{
+function updNP(){fetch('https://zaanir-spotify.zaanirkhanmd.workers.dev/?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(d=>{
    const el=document.getElementById('np');if(!el)return;
    if(!d.connected){el.innerHTML='<p>currently in the cassette deck, side a: <b>shed — title fight</b>, on loop, at a volume the neighbors definitely feel.</p>'}
    else if(!d.track){}
