@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>zaanir's room (come in!)</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Space+Mono&display=swap');
+:root{--cream:#fff8ec;--ink:#2b2b2b;--pink:#ff8fb1;--blue:#8fb8ff;--yellow:#ffe066;--green:#9ae6b4}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#f7e9d2;font-family:'Space Mono',monospace;color:var(--ink);overflow-x:hidden}
+h1,.hand{font-family:'Gochi Hand',cursive}
+header{text-align:center;padding:2.5rem 1rem 1rem}
+h1{font-size:clamp(2rem,6vw,3.6rem)}
+.sub{font-size:.95rem;color:#7a6a55;margin-top:.4rem}
+#roomwrap{max-width:1000px;margin:0 auto;padding:1rem}
+svg{width:100%;height:auto;display:block}
+.hotspot{cursor:pointer}
+.hotspot:hover .glow{opacity:.55}
+.glow{opacity:0;transition:opacity .25s;pointer-events:none}
+.label{font-family:'Gochi Hand';font-size:15px;fill:var(--ink);opacity:0;transition:opacity .25s;pointer-events:none}
+.hotspot:hover+.label,.hotspot:hover .label{opacity:1}
+/* tooltip via title-like bubble */
+#bubble{position:fixed;pointer-events:none;background:#fff;border:2.5px solid var(--ink);border-radius:12px;padding:.35rem .8rem;font-family:'Gochi Hand';font-size:1rem;box-shadow:3px 3px 0 var(--ink);display:none;z-index:50;transform:translate(-50%,-130%)}
+/* modal */
+#modal{position:fixed;inset:0;background:rgba(43,43,43,.45);display:none;align-items:center;justify-content:center;z-index:40}
+#modal.open{display:flex}
+.panel{background:var(--cream);border:2.5px solid var(--ink);border-radius:12px 240px 14px 220px/220px 14px 240px 12px;box-shadow:5px 5px 0 var(--ink);max-width:560px;width:90vw;max-height:78vh;overflow:auto;padding:2rem;position:relative;animation:pop .3s cubic-bezier(.3,1.4,.5,1)}
+@keyframes pop{from{transform:scale(.85) rotate(-2deg);opacity:0}}
+.panel h2{font-family:'Gochi Hand';font-size:1.7rem;margin-bottom:.8rem}
+.panel p{line-height:1.8;font-size:.92rem}
+.panel a{color:inherit;border-bottom:2px dashed var(--ink)}
+.tags{margin:.8rem 0;display:flex;gap:.4rem;flex-wrap:wrap}
+.tags span{font-size:.7rem;border:2px solid var(--ink);padding:.15rem .55rem;border-radius:999px;background:var(--green)}
+.tags span:nth-child(2n){background:var(--blue)}
+.tags span:nth-child(3n){background:var(--pink)}
+#close{position:absolute;top:.7rem;right:1rem;font-family:'Gochi Hand';font-size:1.3rem;cursor:pointer}
+#hint{text-align:center;color:#8a7a60;font-size:.85rem;padding:.5rem 0 3rem}
+/* zzZ + bark animations */
+@keyframes heartfloat{0%{transform:translateY(0) scale(.4);opacity:0}25%{opacity:1}100%{transform:translateY(-46px) translateX(var(--hx,0px)) scale(1);opacity:0}}
+.heart{animation:heartfloat 1.4s ease-out forwards;pointer-events:none}
+.tail.hyped{animation-duration:.3s}
+@keyframes zfloat{0%{transform:translateY(0);opacity:0}20%{opacity:1}100%{transform:translateY(-40px);opacity:0}}
+.zzz{animation:zzz 3s infinite}
+@keyframes wag{0%,100%{transform:rotate(-14deg)}50%{transform:rotate(18deg)}}
+.tail{transform-origin:920px 462px;animation:wag 1.1s ease-in-out infinite}
+@keyframes breath{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
+.dogbody{transform-origin:940px 445px;animation:breath 2.6s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:.3}50%{opacity:1}}
+.star{animation:twinkle 2.4s infinite}
+@keyframes lampglow{0%,100%{opacity:.25}50%{opacity:.45}}
+.lamplight{animation:lampglow 3.5s ease-in-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.vinyl{transform-origin:147px 309px;animation:spin 2.8s linear infinite}
+.reel1{transform-origin:144px 308px;animation:spin 1.6s linear infinite}
+.reel2{transform-origin:166px 308px;animation:spin 1.6s linear infinite reverse}
+@keyframes notefloat{0%{transform:translateY(0);opacity:0}25%{opacity:1}100%{transform:translateY(-34px) translateX(6px);opacity:0}}
+.note{animation:notefloat 2.6s infinite}
+@keyframes rainfall{0%{transform:translate(0,-110px);opacity:0}15%{opacity:1}90%{opacity:1}100%{transform:translate(-14px,200px);opacity:0}}
+.rain line{animation:rainfall 1.1s linear infinite}
+@keyframes sway{0%,100%{transform:skewX(0deg)}50%{transform:skewX(2deg)}}
+.curtain{transform-origin:top center;animation:sway 4.5s ease-in-out infinite}
+@keyframes ticker{to{transform:translateX(-100%)}}
+.tickerwrap{overflow:hidden;white-space:nowrap}
+.ticker{display:inline-block;animation:ticker 9s linear infinite}
+</style>
+</head>
+<body>
+<header>
+  <h1>welcome to zaanir's room ✦</h1>
+  <p class="sub">data science &amp; business @ northeastern · open to co-op · everything in here is clickable — snoop around</p>
+</header>
+<div id="roomwrap">
+<svg viewBox="0 0 1000 620" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <pattern id="wallpaper" width="40" height="40" patternUnits="userSpaceOnUse">
+    <rect width="40" height="40" fill="#ffe9c9"/>
+    <circle cx="20" cy="20" r="1.6" fill="#f0d5a8"/>
+  </pattern>
+</defs>
+
+<!-- wall & floor -->
+<rect x="0" y="0" width="1000" height="420" fill="url(#wallpaper)"/>
+<polygon points="0,420 1000,420 1000,620 0,620" fill="#e8c9a0"/>
+<line x1="0" y1="420" x2="1000" y2="420" stroke="#2b2b2b" stroke-width="3"/>
+<!-- floorboards -->
+<g stroke="#d4b284" stroke-width="2">
+<line x1="120" y1="420" x2="60" y2="620"/><line x1="320" y1="420" x2="300" y2="620"/>
+<line x1="520" y1="420" x2="540" y2="620"/><line x1="720" y1="420" x2="780" y2="620"/>
+<line x1="900" y1="420" x2="990" y2="620"/>
+</g>
+
+<!-- stars on wall -->
+<g fill="#2b2b2b">
+<text class="star" x="120" y="60" font-size="18">✦</text>
+<text class="star" x="500" y="45" font-size="14" style="animation-delay:.7s">✧</text>
+<text class="star" x="850" y="80" font-size="16" style="animation-delay:1.3s">✦</text>
+<text class="star" x="330" y="90" font-size="12" style="animation-delay:1.9s">✦</text>
+</g>
+
+<!-- ============ WINDOW (rainy night, curtains pulled back) ============ -->
+<g class="hotspot" data-open="about">
+  <rect class="glow" x="60" y="90" width="180" height="180" rx="8" fill="#ffe066"/>
+  <rect x="60" y="90" width="180" height="180" rx="8" fill="#1d2450" stroke="#2b2b2b" stroke-width="3.5"/>
+  <circle id="moon" cx="150" cy="130" r="15" fill="#ffe066"/>
+  <circle id="moonshade" cx="158" cy="126" r="13" fill="#1d2450"/>
+  <g id="winstars"><circle cx="120" cy="230" r="2" fill="#fff"/><circle cx="185" cy="110" r="2" fill="#fff"/>
+  <circle cx="100" cy="160" r="2" fill="#fff"/></g>
+  <!-- clouds (shown when overcast) -->
+  <g id="winclouds" style="display:none">
+    <ellipse cx="120" cy="130" rx="26" ry="10" fill="#3a4668"/>
+    <ellipse cx="140" cy="122" rx="18" ry="8" fill="#3a4668"/>
+    <ellipse cx="185" cy="180" rx="24" ry="9" fill="#3a4668"/>
+    <ellipse cx="100" cy="205" rx="20" ry="8" fill="#3a4668"/>
+  </g>
+  <!-- rain -->
+  <clipPath id="winclip"><rect x="63" y="93" width="174" height="174" rx="6"/></clipPath>
+  <g id="winrain" clip-path="url(#winclip)" class="rain" stroke="#8fb8ff" stroke-width="1.6" stroke-linecap="round" style="display:none">
+    <line x1="85" y1="100" x2="81" y2="116"/>
+    <line x1="105" y1="100" x2="101" y2="116" style="animation-delay:.2s"/>
+    <line x1="125" y1="100" x2="121" y2="116" style="animation-delay:.5s"/>
+    <line x1="145" y1="100" x2="141" y2="116" style="animation-delay:.8s"/>
+    <line x1="165" y1="100" x2="161" y2="116" style="animation-delay:.35s"/>
+    <line x1="185" y1="100" x2="181" y2="116" style="animation-delay:.65s"/>
+    <line x1="205" y1="100" x2="201" y2="116" style="animation-delay:.1s"/>
+    <line x1="220" y1="100" x2="216" y2="116" style="animation-delay:.9s"/>
+    <line x1="95" y1="100" x2="91" y2="116" style="animation-delay:.75s"/>
+    <line x1="155" y1="100" x2="151" y2="116" style="animation-delay:.45s"/>
+  </g>
+  <!-- curtains, pulled back -->
+  <path class="curtain" d="M52 82 q10 40 4 90 q-4 60 6 100 l22 0 q-10 -50 -6 -100 q4 -50 -2 -90 z" fill="#5e8c4a" stroke="#2b2b2b" stroke-width="3"/>
+  <path class="curtain" data-r="1" d="M248 82 q-10 40 -4 90 q4 60 -6 100 l-22 0 q10 -50 6 -100 q-4 -50 2 -90 z" fill="#5e8c4a" stroke="#2b2b2b" stroke-width="3" style="animation-delay:.8s"/>
+  <!-- curtain rod -->
+  <line x1="45" y1="84" x2="255" y2="84" stroke="#2b2b2b" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="45" cy="84" r="5" fill="#ffe066" stroke="#2b2b2b" stroke-width="2"/>
+  <circle cx="255" cy="84" r="5" fill="#ffe066" stroke="#2b2b2b" stroke-width="2"/>
+</g>
+<text class="label" x="150" y="300" text-anchor="middle">✧ window: whoami ✧</text>
+
+<!-- ============ CALENDAR ============ -->
+<g class="hotspot" data-open="calendar">
+  <rect class="glow" x="440" y="90" width="100" height="120" rx="6" fill="#ffe066"/>
+  <rect x="440" y="90" width="100" height="120" rx="6" fill="#fff" stroke="#2b2b2b" stroke-width="3" transform="rotate(1.5 490 150)"/>
+  <rect x="440" y="90" width="100" height="26" rx="6" fill="#7fb069" stroke="#2b2b2b" stroke-width="3" transform="rotate(1.5 490 150)"/>
+  <text id="calmonth" x="490" y="108" text-anchor="middle" font-family="Gochi Hand" font-size="13" fill="#2b2b2b" transform="rotate(1.5 490 150)">november</text>
+  <g id="caldays" transform="rotate(1.5 490 150)"></g>
+</g>
+<text class="label" x="490" y="235" text-anchor="middle">✧ the calendar ✧</text>
+
+<!-- ============ TV ============ -->
+<g class="hotspot" data-open="tv">
+  <rect class="glow" x="570" y="100" width="160" height="110" rx="8" fill="#ffe066"/>
+  <rect x="570" y="100" width="160" height="110" rx="8" fill="#2b2b2b"/>
+  <rect x="576" y="106" width="148" height="98" rx="4" fill="#26324a"/>
+  <text x="650" y="126" text-anchor="middle" font-family="Gochi Hand" font-size="12" fill="#fff">mission hill</text>
+  <text id="temp" x="592" y="162" font-family="Space Mono" font-size="22" fill="#ffe066">--°</text>
+  <text id="feels" x="606" y="176" text-anchor="middle" font-family="Space Mono" font-size="8" fill="#8fa3c0">feels --°</text>
+  <text id="wxemoji" x="640" y="152" font-size="16" fill="#8fb8ff">🌧</text>
+  <text id="wxdesc" x="640" y="168" font-family="Space Mono" font-size="9" fill="#cdd6e8">loading…</text>
+  <rect x="576" y="184" width="148" height="14" fill="#1a2233"/>
+  <foreignObject x="576" y="184" width="148" height="14"><div xmlns="http://www.w3.org/1999/xhtml" class="tickerwrap" style="font-family:Space Mono;font-size:8px;color:#8fb8ff;line-height:14px"><span class="ticker" id="ticker">fetching live mission hill weather…&#160;</span></div></foreignObject>
+  <line x1="650" y1="210" x2="650" y2="216" stroke="#2b2b2b" stroke-width="4"/>
+</g>
+<text class="label" x="650" y="235" text-anchor="middle">✧ the tv ✧</text>
+
+<!-- ============ POSTER ============ -->
+<g class="hotspot" data-open="poster">
+  <rect class="glow" x="300" y="80" width="110" height="140" rx="6" fill="#ffe066"/>
+  <rect x="300" y="80" width="110" height="140" rx="6" fill="#cfe8c9" stroke="#2b2b2b" stroke-width="3.5" transform="rotate(-2 355 150)"/>
+  <text x="355" y="140" text-anchor="middle" font-family="Gochi Hand" font-size="20" fill="#2b2b2b" transform="rotate(-2 355 150)">hire me</text>
+  <text x="355" y="165" text-anchor="middle" font-family="Gochi Hand" font-size="13" fill="#2b2b2b" transform="rotate(-2 355 150)">(pls)</text>
+</g>
+<text class="label" x="355" y="245" text-anchor="middle">motivational poster</text>
+
+<!-- ============ BOOKSHELF ============ -->
+<g class="hotspot" data-open="bookshelf">
+  <rect class="glow" x="760" y="120" width="200" height="240" rx="6" fill="#ffe066"/>
+  <rect x="760" y="120" width="200" height="240" rx="6" fill="#b5895a" stroke="#2b2b2b" stroke-width="3.5"/>
+  <line x1="760" y1="200" x2="960" y2="200" stroke="#2b2b2b" stroke-width="3"/>
+  <line x1="760" y1="280" x2="960" y2="280" stroke="#2b2b2b" stroke-width="3"/>
+  <g stroke="#2b2b2b" stroke-width="2.5">
+    <rect x="770" y="140" width="16" height="58" fill="#ff8fb1"/><rect x="789" y="146" width="14" height="52" fill="#8fb8ff"/>
+    <rect x="806" y="138" width="18" height="60" fill="#9ae6b4"/><rect x="827" y="150" width="13" height="48" fill="#ffe066"/>
+    <rect x="843" y="142" width="16" height="56" fill="#c9a7eb"/>
+    <rect x="770" y="222" width="15" height="56" fill="#8fb8ff"/><rect x="788" y="228" width="17" height="50" fill="#ffe066"/>
+    <rect x="808" y="220" width="14" height="58" fill="#ff8fb1"/>
+    <rect x="770" y="300" width="16" height="58" fill="#9ae6b4"/><rect x="790" y="306" width="14" height="52" fill="#c9a7eb"/>
+  </g>
+  <!-- plant on shelf -->
+  <rect x="900" y="160" width="30" height="36" fill="#d97b4f" stroke="#2b2b2b" stroke-width="2.5"/>
+  <path d="M915 160 q-8 -18 -16 -22 M915 160 q0 -24 2 -30 M915 160 q8 -16 16 -20" stroke="#3d7a3d" stroke-width="3.5" fill="none"/>
+</g>
+<text class="label" x="860" y="390" text-anchor="middle">✧ bookshelf: coursework ✧</text>
+
+<!-- ============ DESK + COMPUTER ============ -->
+<g class="hotspot" data-open="computer">
+  <rect class="glow" x="300" y="330" width="260" height="150" rx="8" fill="#ffe066"/>
+  <!-- desk -->
+  <rect x="300" y="400" width="260" height="14" fill="#b5895a" stroke="#2b2b2b" stroke-width="3.5"/>
+  <rect x="312" y="414" width="12" height="80" fill="#b5895a" stroke="#2b2b2b" stroke-width="3"/>
+  <rect x="536" y="414" width="12" height="80" fill="#b5895a" stroke="#2b2b2b" stroke-width="3"/>
+  <!-- monitor -->
+  <rect x="350" y="320" width="150" height="80" rx="6" fill="#2b2b2b"/>
+  <rect x="356" y="326" width="138" height="68" rx="3" fill="#0d2137"/>
+  <text x="368" y="348" font-family="Space Mono" font-size="9" fill="#00ffcc">$ whoami</text>
+  <text x="368" y="362" font-family="Space Mono" font-size="9" fill="#9ae6b4">zaanir.exe ✓</text>
+  <text x="368" y="376" font-family="Space Mono" font-size="9" fill="#ff8fb1">status: grinding_</text>
+  <rect x="415" y="400" width="20" height="12" fill="#2b2b2b"/>
+  <!-- keyboard -->
+  <rect x="360" y="404" width="120" height="8" rx="2" fill="#e8e8e8" stroke="#2b2b2b" stroke-width="2"/>
+  <!-- mug -->
+  <rect x="510" y="386" width="18" height="16" rx="2" fill="#9ae6b4" stroke="#2b2b2b" stroke-width="2.5"/>
+  <path d="M528 390 q8 2 0 10" stroke="#2b2b2b" stroke-width="2.5" fill="none"/>
+  <path d="M514 382 q2 -6 0 -10 M520 382 q2 -6 0 -10" stroke="#bbb" stroke-width="2" fill="none"/>
+</g>
+<text class="label" x="430" y="510" text-anchor="middle">✧ computer: projects ✧</text>
+
+<!-- ============ DRESSER w/ resume drawer ============ -->
+<g class="hotspot" data-open="resume">
+  <rect class="glow" x="80" y="330" width="150" height="150" rx="8" fill="#ffe066"/>
+  <rect x="80" y="330" width="150" height="150" rx="8" fill="#c98d5e" stroke="#2b2b2b" stroke-width="3.5"/>
+  <rect x="90" y="342" width="130" height="36" rx="4" fill="#e0aa77" stroke="#2b2b2b" stroke-width="2.5"/>
+  <rect x="90" y="386" width="130" height="36" rx="4" fill="#e0aa77" stroke="#2b2b2b" stroke-width="2.5"/>
+  <rect x="90" y="430" width="130" height="36" rx="4" fill="#e0aa77" stroke="#2b2b2b" stroke-width="2.5"/>
+  <circle cx="155" cy="360" r="4" fill="#2b2b2b"/><circle cx="155" cy="404" r="4" fill="#2b2b2b"/><circle cx="155" cy="448" r="4" fill="#2b2b2b"/>
+</g>
+<text class="label" x="155" y="500" text-anchor="middle">✧ dresser: résumé ✧</text>
+
+<!-- ============ RUG ============ -->
+<ellipse cx="500" cy="560" rx="220" ry="46" fill="#8fbf7f" stroke="#2b2b2b" stroke-width="3.5"/>
+<ellipse cx="500" cy="560" rx="150" ry="28" fill="#cfe8c9" stroke="#2b2b2b" stroke-width="2"/>
+
+<!-- ============ BED + DOG ============ -->
+<g class="hotspot" data-pet="1">
+  <rect class="glow" x="640" y="380" width="330" height="160" rx="10" fill="#ffe066"/>
+  <!-- headboard -->
+  <rect x="640" y="370" width="22" height="140" rx="8" fill="#b5895a" stroke="#2b2b2b" stroke-width="3"/>
+  <!-- mattress -->
+  <rect x="662" y="410" width="288" height="70" rx="12" fill="#fff8ec" stroke="#2b2b2b" stroke-width="3.5"/>
+  <!-- bed legs -->
+  <rect x="672" y="480" width="10" height="58" fill="#2b2b2b"/><rect x="930" y="480" width="10" height="58" fill="#2b2b2b"/>
+  <!-- pillow -->
+  <rect x="676" y="416" width="72" height="26" rx="12" fill="#ffffff" stroke="#2b2b2b" stroke-width="2.5"/>
+  <!-- blanket, high on the mattress -->
+  <path d="M756 412 h188 a6 6 0 0 1 6 6 v52 h-194 z" fill="#6b9e6f" stroke="#2b2b2b" stroke-width="3"/>
+  <path d="M756 412 v56" stroke="#2b2b2b" stroke-width="2" stroke-dasharray="4 4"/>
+  <!-- THE DOG (cream coat, pointy ears, blue eyes) — lying on top of the blanket -->
+  <g transform="translate(0 -46)">
+  <g class="dogbody">
+    <!-- body -->
+    <ellipse cx="870" cy="470" rx="55" ry="24" fill="#f2e8d8" stroke="#2b2b2b" stroke-width="3"/>
+    <!-- head -->
+    <circle cx="815" cy="455" r="22" fill="#f2e8d8" stroke="#2b2b2b" stroke-width="3"/>
+    <!-- ears (pointy, upright) -->
+    <path d="M800 442 l-6 -20 l14 8 z" fill="#f2e8d8" stroke="#2b2b2b" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M828 442 l8 -20 l6 16 z" fill="#f2e8d8" stroke="#2b2b2b" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M803 438 l-3 -11 l8 5 z" fill="#e0cdb4"/>
+    <path d="M829 438 l5 -11 l3 9 z" fill="#e0cdb4"/>
+    <!-- snout -->
+    <ellipse cx="808" cy="462" rx="10" ry="7" fill="#faf3e6" stroke="#2b2b2b" stroke-width="2"/>
+    <circle cx="802" cy="460" r="2.5" fill="#2b2b2b"/>
+    <!-- sleepy blue eyes -->
+    <g class="lids"><path d="M812 452 q4 4 8 0" stroke="#2b2b2b" stroke-width="2.5" fill="none"/>
+    <path d="M812 452 q4 4 8 0" stroke="#2b2b2b" stroke-width="2.5" fill="none" transform="translate(-14 0)"/></g>
+    <g class="eyes" style="display:none"><circle cx="814" cy="452" r="2.2" fill="#8fb8ff"/>
+    <circle cx="800" cy="452" r="2.2" fill="#8fb8ff"/></g>
+    <!-- legs tucked -->
+    <ellipse cx="840" cy="486" rx="12" ry="7" fill="#e0cdb4" stroke="#2b2b2b" stroke-width="2.5"/>
+    <ellipse cx="895" cy="488" rx="12" ry="7" fill="#e0cdb4" stroke="#2b2b2b" stroke-width="2.5"/>
+  </g>
+  <!-- wagging tail -->
+  <path class="tail" d="M920 462 q22 -8 26 -22" stroke="#f2e8d8" stroke-width="9" fill="none" stroke-linecap="round"/>
+  <!-- zzz -->
+  <text x="800" y="420" font-family="Gochi Hand" font-size="12" fill="#ff2d78" style="animation:zfloat 3s infinite">♥</text>
+  <text x="786" y="406" font-family="Gochi Hand" font-size="16" fill="#ff2d78" style="animation:zfloat 3s infinite;animation-delay:.5s">♥</text>
+  <text x="772" y="390" font-family="Gochi Hand" font-size="20" fill="#ff2d78" style="animation:zfloat 3s infinite;animation-delay:1s">♥</text>
+  </g>
+</g>
+<text class="label" x="800" y="565" text-anchor="middle">✧ moose (very important) ✧</text>
+
+<!-- ============ CASSETTE PLAYER (on dresser) ============ -->
+<g class="hotspot" data-open="record">
+  <rect class="glow" x="95" y="272" width="120" height="60" rx="8" fill="#ffe066"/>
+  <!-- player body -->
+  <rect x="113" y="288" width="84" height="42" rx="6" fill="#26262e" stroke="#2b2b2b" stroke-width="3"/>
+  <!-- silver trim -->
+  <line x1="116" y1="292" x2="194" y2="292" stroke="#8a8a96" stroke-width="1.5"/>
+  <!-- headphone jack + volume knob -->
+  <circle cx="191" cy="298" r="3.5" fill="#8a8a96" stroke="#2b2b2b" stroke-width="1.5"/>
+  <rect x="185" y="318" width="8" height="8" rx="2" fill="#8a8a96" stroke="#2b2b2b" stroke-width="1.5"/>
+  <!-- cassette window -->
+  <rect x="126" y="296" width="58" height="24" rx="4" fill="#fff8ec" stroke="#2b2b2b" stroke-width="2.5"/>
+  <!-- spinning reels -->
+  <g class="reel1">
+    <circle cx="144" cy="308" r="7" fill="#2b2b2b"/>
+    <line x1="144" y1="308" x2="144" y2="302" stroke="#fff8ec" stroke-width="1.5"/>
+    <line x1="144" y1="308" x2="149" y2="311" stroke="#fff8ec" stroke-width="1.5"/>
+    <line x1="144" y1="308" x2="139" y2="311" stroke="#fff8ec" stroke-width="1.5"/>
+  </g>
+  <g class="reel2">
+    <circle cx="166" cy="308" r="7" fill="#2b2b2b"/>
+    <line x1="166" y1="308" x2="166" y2="302" stroke="#fff8ec" stroke-width="1.5"/>
+    <line x1="166" y1="308" x2="171" y2="311" stroke="#fff8ec" stroke-width="1.5"/>
+    <line x1="166" y1="308" x2="161" y2="311" stroke="#fff8ec" stroke-width="1.5"/>
+  </g>
+  <!-- tape between reels -->
+  <line x1="148" y1="316" x2="162" y2="316" stroke="#2b2b2b" stroke-width="1.2"/>
+  <!-- buttons -->
+  <rect x="120" y="322" width="8" height="4" rx="1" fill="#8a8a96"/>
+  <rect x="132" y="322" width="8" height="4" rx="1" fill="#8a8a96"/>
+  <rect x="144" y="322" width="8" height="4" rx="1" fill="#ff2d78"/>
+  <!-- floating notes -->
+  <text class="note" x="192" y="280" font-size="13" fill="#8a7a60">♪</text>
+  <text x="204" y="272" font-size="11" fill="#8a7a60" style="animation:notefloat 2.6s infinite;animation-delay:1.2s">♫</text>
+</g>
+<text class="label" id="decklabel" x="155" y="262" text-anchor="middle">✧ tap to play! ✧</text>
+
+<!-- ============ LAMP ============ -->
+<g class="hotspot" data-open="lamp">
+  <rect class="glow" x="560" y="340" width="80" height="160" rx="8" fill="#ffe066"/>
+  <polygon class="lamplight" points="600,350 560,420 640,420" fill="#ffe066"/>
+  <line x1="600" y1="360" x2="600" y2="480" stroke="#2b2b2b" stroke-width="4"/>
+  <path d="M575 360 h50 l-8 -22 h-34 z" fill="#9ae6b4" stroke="#2b2b2b" stroke-width="3"/>
+  <ellipse cx="600" cy="482" rx="22" ry="6" fill="#2b2b2b"/>
+</g>
+<text class="label" x="600" y="510" text-anchor="middle">✧ lamp: say hi ✧</text>
+</svg>
+</div>
+<p id="hint">psst — the computer, bookshelf, dresser, window, lamp, poster, tape deck, tv, calendar and moose all do things</p>
+
+<div id="bubble"></div>
+<div id="modal"><div class="panel"><span id="close">✕</span><div id="body"></div></div></div>
+
+<script>
+const CONTENT={
+computer:`<h2>the computer</h2><p>where the magic happens. things i've built on this machine:</p><p>🧬 <b>disease diagnosis prediction model</b> — KNN classifier in python that predicts the three most likely diagnoses from patient symptoms, trained on a hospital dataset (UCLA summer session)</p><p>📊 <b>sustainability dashboards</b> — at industrial promotion services i built dashboards tracking 4,000+ suppliers' progress toward net-zero; at global encounters dubai i built power BI / looker studio dashboards for 25,000+ festival attendees</p><p>🔨 <b>next big thing</b> — currently in the shop. check back soon…</p><div class="tags"><span>python</span><span>sql</span><span>pandas</span><span>power bi</span><span>looker studio</span></div>`,
+bookshelf:`<h2>the bookshelf</h2><p>northeastern — data science &amp; business administration, class of 2028. before that: santa monica college — advanced python, calc I &amp; II, statistics, dean's honor list 3×.</p><div class="tags"><span>advanced python</span><span>statistics</span><span>calculus</span></div><p><a href="https://github.com/zaanirk06/SMC-CS-87a" target="_blank">87a →</a> &nbsp; <a href="https://github.com/zaanirk06/SMC-CS-87b" target="_blank">87b →</a></p>`,
+resume:`<h2>the middle drawer</h2><p>you found the résumé drawer! it's all yours —</p><p style="margin-top:10px"><a href="Zaanir_Khanmohammed_Resume_2026.pdf" download style="display:inline-block;background:#7fb069;color:#fff;padding:10px 20px;border-radius:20px;border:2px solid #2b2b2b;text-decoration:none;font-weight:bold">⬇ download my résumé (pdf)</a></p>`,
+bed:`<h2>moose 🐕</h2><p>this is moose — the most important resident of the room. he is asleep. he has been asleep for approximately forever. his tail still wags — even unconscious, he's supportive of the co-op search.</p><p><i>fun fact: this website is technically moose's third favorite thing, after the park and dinner.</i></p>`,
+about:`<h2>out the window</h2><p>it's always 2am in here because that's when the good analysis happens.</p><p>i'm zaanir — data science &amp; business administration at northeastern, about to dive into co-op search. i've already done data analytics internships across three time zones (nairobi, dubai, remote), i like sql more than most people like sql, and i think websites should feel like a person made them. i learn fast, ship faster, and want a co-op where i build real things with real impact.</p>`,
+lamp:`<h2>the lamp</h2><p>good lighting for good conversations. reach me here:</p><p>✉ <a href="mailto:khanmohammed.z@northeastern.edu">khanmohammed.z@northeastern.edu</a><br><br>⌥ <a href="https://github.com/zaanirk06" target="_blank">github.com/zaanirk06</a><br><br>✧ <a href="https://linkedin.com/in/zaanirk06" target="_blank">linkedin</a></p>`,
+tv:`<h2>the tv</h2><p>mission hill weather, pulled live from the sky above boston. it's probably raining — that's the whole personality of this city.</p><p><i>perfect weather to stay inside, pet moose, and grind neetcode.</i></p>`,
+calendar:`<h2>the calendar</h2><p>today's date is circled in pink — it updates itself every day. every crossed-out day is one more day of the grind behind me.</p><p>if you're a recruiter reading this — <a href="mailto:khanmohammed.z@northeastern.edu">khanmohammed.z@northeastern.edu</a> ♡</p>`,
+record:`<h2>the tape deck</h2><div id="np"><p>currently in the cassette deck, side a: <b>shed — title fight</b>, on loop, at a volume the neighbors definitely feel.</p><p>🎧 <a href="https://www.youtube.com/results?search_query=title+fight+shed" target="_blank">listen on youtube →</a><br><br>🎵 <a href="https://open.spotify.com/search/shed%20title%20fight" target="_blank">listen on spotify →</a></p></div>`,
+poster:`<h2>the poster</h2><p>subtle, right? i'm looking for a <b>spring co-op</b> — software engineering, data, anything where i get to build and ship. if your team needs someone who learns fast and genuinely enjoys the work, <a href="mailto:khanmohammed.z@northeastern.edu">let's talk</a>.</p>`,
+};
+const modal=document.getElementById('modal'),body=document.getElementById('body'),bubble=document.getElementById('bubble');
+document.querySelector('[data-pet]').addEventListener('click',()=>{
+ const tail=document.querySelector('.tail');tail.classList.add('hyped');setTimeout(()=>tail.classList.remove('hyped'),2600);
+ document.querySelector('.eyes').style.display='';document.querySelector('.lids').style.display='none';
+ setTimeout(()=>{document.querySelector('.eyes').style.display='none';document.querySelector('.lids').style.display=''},2600);
+});
+document.querySelectorAll('.hotspot').forEach(h=>{
+ h.addEventListener('click',()=>{if(h.dataset.pet)return;body.innerHTML=CONTENT[h.dataset.open];modal.classList.add('open');
+  if(h.dataset.open==='record')fetch('/api/now-playing').then(r=>r.json()).then(d=>{
+   const el=document.getElementById('np');
+   if(!d.connected){el.innerHTML='<p>currently in the cassette deck, side a: <b>shed — title fight</b> — spotify hookup in progress, check back soon.</p>'}
+   else if(!d.track){}
+   else{el.innerHTML=`<p>${d.playing?'right now, live from my spotify':'last spun on my spotify'}:</p><p style="display:flex;gap:10px;align-items:center">${d.art?`<img src="${d.art}" style="width:64px;height:64px;border-radius:8px;border:2px solid #2b2b2b">`:''}<span><b>${d.track}</b><br>${d.artist}<br><i>${d.album}</i></span></p><p>🎵 <a href="${d.url}" target="_blank">open in spotify →</a></p>`}
+  }).catch(()=>{})});
+ h.addEventListener('mousemove',e=>{
+  const names={computer:'💻 projects',bookshelf:'📚 coursework',resume:'🗄 résumé',bed:'🐕 moose',about:'🌙 whoami',lamp:'💡 contact',poster:'📌 hire me',record:'🎵 now playing',tv:'📺 weather',calendar:'📅 the big day'};
+  bubble.textContent=h.dataset.pet?'🐕 pet moose!':(names[h.dataset.open]||'click me');
+  bubble.style.display='block';bubble.style.left=e.clientX+'px';bubble.style.top=e.clientY+'px'});
+ h.addEventListener('mouseleave',()=>bubble.style.display='none');
+});
+// live mission hill weather (open-meteo, no key needed)
+(async()=>{
+ try{
+  const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude=42.329&longitude=-71.106&current=temperature_2m,apparent_temperature,weather_code&daily=temperature_2m_max,temperature_2m_min,weather_code&temperature_unit=fahrenheit&timezone=America%2FNew_York&forecast_days=5');
+  const d=await r.json();
+  const W={0:['☀️','clear'],1:['🌤','mostly clear'],2:['⛅','partly cloudy'],3:['☁️','overcast'],45:['🌫','foggy'],48:['🌫','foggy'],51:['🌦','drizzle'],53:['🌦','drizzle'],55:['🌧','drizzle'],61:['🌧','rain'],63:['🌧','rain'],65:['🌧','heavy rain'],71:['🌨','snow'],73:['🌨','snow'],75:['❄️','snow'],80:['🌦','showers'],81:['🌧','showers'],82:['⛈','downpour'],95:['⛈','thunderstorm'],96:['⛈','thunderstorm'],99:['⛈','thunderstorm']};
+  const c=d.current,[e,desc]=W[c.weather_code]||['🌡','boston being boston'];
+  document.getElementById('temp').textContent=Math.round(c.temperature_2m)+'°';
+  document.getElementById('wxemoji').textContent=e;
+  document.getElementById('feels').textContent='feels '+Math.round(c.apparent_temperature)+'°';
+  document.getElementById('wxdesc').textContent=desc;
+  // window scene matches the forecast
+  const code=c.weather_code;
+  const raining=[51,53,55,61,63,65,80,81,82,95,96,99].includes(code);
+  const snowing=[71,73,75,77,85,86].includes(code);
+  const cloudy=[2,3,45,48].includes(code)||raining||snowing;
+  document.getElementById('winrain').style.display=raining?'':'none';
+  document.getElementById('winclouds').style.display=cloudy?'':'none';
+  document.getElementById('moon').style.display=cloudy?'none':'';
+  document.getElementById('moonshade').style.display=cloudy?'none':'';
+  document.getElementById('winstars').style.display=cloudy?'none':'';
+  if(snowing)document.getElementById('winrain').setAttribute('stroke','#fff');
+  document.getElementById('decklabel').setAttribute('fill',(cloudy||raining||snowing)?'#ffffff':'#2b2b2b');
+  const days=['sun','mon','tue','wed','thu','fri','sat'];
+  let t='';
+  for(let i=0;i<5;i++){const dt=new Date(d.daily.time[i]+'T12:00');const[de]=W[d.daily.weather_code[i]]||['·'];
+   t+=`${de} ${days[dt.getDay()]} ${Math.round(d.daily.temperature_2m_max[i])}°/${Math.round(d.daily.temperature_2m_min[i])}° · `}
+  document.getElementById('ticker').textContent=t+'live from mission hill · ';
+ }catch(err){document.getElementById('wxdesc').textContent='rain. probably.';document.getElementById('winrain').style.display=''}
+})();
+
+// live calendar: x out the days that have passed
+(()=>{
+ const g=document.getElementById('caldays'),now=new Date(),y=now.getFullYear(),m=now.getMonth(),today=now.getDate();
+ document.getElementById('calmonth').textContent=now.toLocaleString('en',{month:'long'});
+ const first=new Date(y,m,1).getDay(),ndays=new Date(y,m+1,0).getDate(),NS='http://www.w3.org/2000/svg';
+ const x0=446,y0=130,cw=15,rh=15;
+ for(let d=1;d<=ndays;d++){
+  const col=(first+d-1)%7,row=Math.floor((first+d-1)/7);
+  const cx=x0+col*cw,cy=y0+row*rh;
+  const t=document.createElementNS(NS,'text');
+  t.setAttribute('x',cx);t.setAttribute('y',cy+3);t.setAttribute('text-anchor','middle');
+  t.setAttribute('font-family','Space Mono');t.setAttribute('font-size','8');t.setAttribute('fill','#2b2b2b');
+  t.textContent=d;g.appendChild(t);
+  if(d<today){ // x it out
+   for(const[dx1,dy1,dx2,dy2]of[[-4,-4,4,4],[-4,4,4,-4]]){
+    const l=document.createElementNS(NS,'line');
+    l.setAttribute('x1',cx+dx1);l.setAttribute('y1',cy+dy1);l.setAttribute('x2',cx+dx2);l.setAttribute('y2',cy+dy2);
+    l.setAttribute('stroke','#2b2b2b');l.setAttribute('stroke-width','1.8');l.setAttribute('stroke-linecap','round');g.appendChild(l)}
+  }
+  if(d===today){
+   const ring=document.createElementNS(NS,'circle');
+   ring.setAttribute('cx',cx);ring.setAttribute('cy',cy);ring.setAttribute('r','8');
+   ring.setAttribute('fill','none');ring.setAttribute('stroke','#ff2d78');ring.setAttribute('stroke-width','2.5');g.appendChild(ring)}
+ }
+})();
+document.getElementById('close').onclick=()=>modal.classList.remove('open');
+modal.onclick=e=>{if(e.target===modal)modal.classList.remove('open')};
+addEventListener('keydown',e=>{if(e.key==='Escape')modal.classList.remove('open')});
+</script>
+</body>
+</html>
