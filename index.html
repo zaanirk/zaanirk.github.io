@@ -352,7 +352,7 @@ document.querySelector('[data-pet]').addEventListener('click',()=>{
 });
 document.querySelectorAll('.hotspot').forEach(h=>{
  h.addEventListener('click',()=>{if(h.dataset.pet)return;body.innerHTML=CONTENT[h.dataset.open];modal.classList.add('open');
-  if(h.dataset.open==='record')fetch('/api/now-playing').then(r=>r.json()).then(d=>{
+  if(h.dataset.open==='record')fetch('https://zaanir-spotify.zaanirkhanmd.workers.dev').then(r=>r.json()).then(d=>{
    const el=document.getElementById('np');
    if(!d.connected){el.innerHTML='<p>currently in the cassette deck, side a: <b>shed — title fight</b> — spotify hookup in progress, check back soon.</p>'}
    else if(!d.track){}
